@@ -1,29 +1,42 @@
 [
   {
     "label": "Ruby: Run Test File",
-    "command": "ruby_run_tests.sh",
-    "args": ["run", "$ZED_FILE", "$ZED_WORKTREE_ROOT"],
+    "command": "bash",
+    "args": [
+      "-c",
+      "FILE=\"$0\" ROOT=\"$1\"; if [ -d \"$ROOT/spec\" ]; then FOLDER=spec RUNNER=\"bundle exec rspec\"; elif [ -d \"$ROOT/test\" ]; then FOLDER=test RUNNER=\"bundle exec rails t\"; else echo 'No spec/ or test/ folder found' >&2; exit 1; fi; SUFFIX=\"_${FOLDER}.rb\"; if [[ \"$FILE\" == *\"$SUFFIX\" ]]; then TARGET=\"$FILE\"; else REL=\"${FILE#$ROOT/}\"; REL=\"${REL#app/}\"; TARGET=\"$ROOT/$FOLDER/${REL%.rb}${SUFFIX}\"; fi; cd \"$ROOT\" && exec $RUNNER \"$TARGET\"",
+      "$ZED_FILE",
+      "$ZED_WORKTREE_ROOT"
+    ],
     "use_new_terminal": false,
     "allow_concurrent_runs": false,
-    "reveal": "always",
-    "tags": ["ruby", "test", "ruby-run-file"]
+    "reveal": "always"
   },
   {
     "label": "Ruby: Run Test at Line",
-    "command": "ruby_run_tests.sh",
-    "args": ["run-line", "$ZED_FILE", "$ZED_WORKTREE_ROOT", "$ZED_ROW"],
+    "command": "bash",
+    "args": [
+      "-c",
+      "FILE=\"$0\" ROOT=\"$1\" LINE=\"$2\"; if [ -d \"$ROOT/spec\" ]; then FOLDER=spec RUNNER=\"bundle exec rspec\"; elif [ -d \"$ROOT/test\" ]; then FOLDER=test RUNNER=\"bundle exec rails t\"; else echo 'No spec/ or test/ folder found' >&2; exit 1; fi; SUFFIX=\"_${FOLDER}.rb\"; if [[ \"$FILE\" != *\"$SUFFIX\" ]]; then echo 'Not a test file' >&2; exit 1; fi; cd \"$ROOT\" && exec $RUNNER \"${FILE}:${LINE}\"",
+      "$ZED_FILE",
+      "$ZED_WORKTREE_ROOT",
+      "$ZED_ROW"
+    ],
     "use_new_terminal": false,
     "allow_concurrent_runs": false,
-    "reveal": "always",
-    "tags": ["ruby", "test", "ruby-run-line"]
+    "reveal": "always"
   },
   {
     "label": "Ruby: Toggle Test / Source",
-    "command": "ruby_run_tests.sh",
-    "args": ["toggle", "$ZED_FILE", "$ZED_WORKTREE_ROOT"],
+    "command": "bash",
+    "args": [
+      "-c",
+      "FILE=\"$0\" ROOT=\"$1\"; if [ -d \"$ROOT/spec\" ]; then FOLDER=spec; elif [ -d \"$ROOT/test\" ]; then FOLDER=test; else echo 'No spec/ or test/ folder found' >&2; exit 1; fi; SUFFIX=\"_${FOLDER}.rb\"; if [[ \"$FILE\" == *\"$SUFFIX\" ]]; then REL=\"${FILE#$ROOT/$FOLDER/}\"; STEM=\"${REL%$SUFFIX}\"; if [[ \"$STEM\" == lib/* ]]; then TARGET=\"$ROOT/${STEM}.rb\"; else TARGET=\"$ROOT/app/${STEM}.rb\"; fi; else REL=\"${FILE#$ROOT/}\"; REL=\"${REL#app/}\"; TARGET=\"$ROOT/$FOLDER/${REL%.rb}${SUFFIX}\"; fi; exec zed \"$TARGET\"",
+      "$ZED_FILE",
+      "$ZED_WORKTREE_ROOT"
+    ],
     "use_new_terminal": false,
     "allow_concurrent_runs": false,
-    "reveal": "never",
-    "tags": ["ruby", "test", "ruby-toggle"]
+    "reveal": "never"
   }
 ]
