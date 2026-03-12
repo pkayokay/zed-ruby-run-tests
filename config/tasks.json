@@ -1,0 +1,29 @@
+[
+  {
+    "label": "Ruby: Run Test File",
+    "command": "ruby_run_tests.sh",
+    "args": ["run", "$ZED_FILE", "$ZED_WORKTREE_ROOT"],
+    "use_new_terminal": false,
+    "allow_concurrent_runs": false,
+    "reveal": "always",
+    "tags": ["ruby", "test", "ruby-run-file"]
+  },
+  {
+    "label": "Ruby: Run Test at Line",
+    "command": "ruby_run_tests.sh",
+    "args": ["run-line", "$ZED_FILE", "$ZED_WORKTREE_ROOT", "$ZED_ROW"],
+    "use_new_terminal": false,
+    "allow_concurrent_runs": false,
+    "reveal": "always",
+    "tags": ["ruby", "test", "ruby-run-line"]
+  },
+  {
+    "label": "Ruby: Toggle Test / Source",
+    "command": "ruby_run_tests.sh",
+    "args": ["toggle", "$ZED_FILE", "$ZED_WORKTREE_ROOT"],
+    "use_new_terminal": false,
+    "allow_concurrent_runs": false,
+    "reveal": "never",
+    "tags": ["ruby", "test", "ruby-toggle"]
+  }
+]

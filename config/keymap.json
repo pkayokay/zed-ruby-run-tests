@@ -1,0 +1,10 @@
+[
+  {
+    "context": "Editor && extension == ruby",
+    "bindings": {
+      "alt-d": { "task::Spawn": { "task_name": "Ruby: Toggle Test / Source" } },
+      "alt-f": { "task::Spawn": { "task_name": "Ruby: Run Test File" } },
+      "alt-v": { "task::Spawn": { "task_name": "Ruby: Run Test at Line" } }
+    }
+  }
+]
